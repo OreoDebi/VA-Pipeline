@@ -1,6 +1,7 @@
 import os
 os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
 
+import soundfile as sf
 import sounddevice as sd
 import numpy as np
 import queue
@@ -30,6 +31,10 @@ def is_speaking(buffer, threshold=0.01):
 def listen_once() -> str:
     mp3_path = next(mp3_files)
     print(f"Listening...")
+
+    audio, sr = sf.read(mp3_path)
+    sd.play(audio, sr)
+    sd.wait()
 
     # Load MP3 → mono float32 waveform
     audio, sr = librosa.load(mp3_path, sr=SAMPLE_RATE, mono=True)

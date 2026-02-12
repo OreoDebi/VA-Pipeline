@@ -50,8 +50,8 @@ def run_voice_assistant():
     print("Voice assistant running. Say something... (or type 'exit')")
 
     while True:
-        user_text = listen_once()
-        #user_text = listen_once_mic()
+        #user_text = listen_once()
+        user_text = listen_once_mic()
         print("You: ", user_text)
         if not user_text:  
             continue
@@ -75,8 +75,8 @@ def run_voice_assistant():
         print("Assistant:", reply)
 
         try:
-            #text_to_speech_stream(reply)
-            text_to_speech_file(reply)
+            text_to_speech_stream(reply)
+            #text_to_speech_file(reply)
         except Exception as e:
             print("TTS error:", e)
 
